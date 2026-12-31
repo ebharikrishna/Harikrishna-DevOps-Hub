@@ -40,22 +40,29 @@
 </div></section>
 <section id="architecture" class="section"><div class="label">04 / PLATFORM ARCHITECTURE</div><h2>How the toolchain fits together</h2><p class="toolkit-intro">A high-level view of the platforms and engineering areas I have worked with across The Truck Toolchain. This is an experience map, not a claim that every tool is directly integrated.</p>
 <div class="architecture">
-  <div class="arch-lane"><div class="arch-stage">01 · SOURCE CONTROL &amp; MIGRATION</div><div class="arch-nodes">
-    <div class="arch-node"><b>Migration sources</b><span>SVN · Bitbucket Data Center · Azure Repos</span></div><div class="arch-arrow">→</div><div class="arch-node arch-primary"><b>GitHub Enterprise</b><span>GHES · GHEC · Organisations · Repositories</span></div>
+  <div class="arch-lane"><div class="arch-stage">01 · SOURCE CONTROL MIGRATIONS</div><div class="migration-grid">
+    <div class="migration-flow"><b>SVN</b><span>→</span><strong>GHES</strong><small>Automated repository migration</small></div>
+    <div class="migration-flow"><b>Bitbucket Data Center</b><span>→</span><strong>GHES</strong><small>Repository migration</small></div>
+    <div class="migration-flow"><b>Azure Repos</b><span>→</span><strong>GHES</strong><small>Repository migration</small></div>
+    <div class="migration-flow"><b>GHES</b><span>→</span><strong>GHEC</strong><small>Enterprise cloud migration</small></div>
   </div></div>
   <div class="arch-down">↓</div>
-  <div class="arch-lane"><div class="arch-stage">02 · CI/CD ORCHESTRATION</div><div class="arch-nodes">
+  <div class="arch-lane"><div class="arch-stage">02 · ISSUE TRACKING MIGRATION</div><div class="migration-grid issue-migration">
+    <div class="migration-flow"><b>Jira Issues</b><span>→</span><strong>Azure DevOps Work Items</strong><small>Exalate plugin · Groovy scripting</small></div>
+  </div></div>
+  <div class="arch-down">↓</div>
+  <div class="arch-lane"><div class="arch-stage">03 · CI/CD ORCHESTRATION</div><div class="arch-nodes">
     <div class="arch-node"><b>GitHub Actions</b><span>Workflow automation · YAML</span></div><div class="arch-node"><b>Jenkins</b><span>Build · Test · Release pipelines</span></div><div class="arch-node"><b>Azure DevOps</b><span>Repos · Boards · Delivery ecosystem</span></div>
   </div></div>
   <div class="arch-down">↓</div>
-  <div class="arch-lane"><div class="arch-stage">03 · EXECUTION &amp; QUALITY</div><div class="arch-nodes">
-    <div class="arch-node"><b>Runner infrastructure</b><span>Self-hosted runners · ARC · AKS</span></div><div class="arch-node"><b>Code &amp; security checks</b><span>SonarQube · Black Duck · Snyk · Trivy</span></div><div class="arch-node"><b>Artifact management</b><span>JFrog Artifactory</span></div>
+  <div class="arch-lane"><div class="arch-stage">04 · RUNNER PLATFORM &amp; QUALITY</div><div class="arch-nodes">
+    <div class="arch-node"><b>AKS + ARC runner platform</b><span>Runner scale sets · Setup · Configuration · Management</span></div><div class="arch-node"><b>Code &amp; security checks</b><span>SonarQube · Black Duck · Snyk · Trivy</span></div><div class="arch-node"><b>Artifact management</b><span>JFrog Artifactory</span></div>
   </div></div>
   <div class="arch-down">↓</div>
-  <div class="arch-lane"><div class="arch-stage">04 · INFRASTRUCTURE &amp; OPERATIONS</div><div class="arch-nodes">
-    <div class="arch-node"><b>Cloud platforms</b><span>Microsoft Azure · AWS</span></div><div class="arch-node"><b>Infrastructure as Code</b><span>Terraform · Ansible</span></div><div class="arch-node"><b>Observability</b><span>Azure Monitor · Log Analytics · Grafana</span></div>
+  <div class="arch-lane"><div class="arch-stage">05 · CLOUD, AUTOMATION &amp; OPERATIONS</div><div class="arch-nodes">
+    <div class="arch-node"><b>Cloud platforms</b><span>Microsoft Azure · AWS</span></div><div class="arch-node"><b>Automation &amp; IaC</b><span>Terraform · Ansible · Shell · Python · Groovy</span></div><div class="arch-node"><b>Observability</b><span>Azure Monitor · Log Analytics · Grafana</span></div>
   </div></div>
-  <div class="arch-foot"><b>Across the lifecycle</b><span>Platform administration · Migration support · Automation · Troubleshooting · Release operations</span></div>
+  <div class="arch-foot"><b>Automation across the lifecycle</b><span>Migration automation · GitHub Actions workflows · Groovy / Exalate · Runner operations · Platform administration · Troubleshooting</span></div>
 </div>
 <div class="arch-tools"><h3>Tools I work with</h3><div class="tool-grid">
 <a class="tool" href="https://git-scm.com/" target="_blank"><img src="https://cdn.simpleicons.org/git" alt=""><span>Git</span></a>
@@ -64,16 +71,17 @@
 <a class="tool" href="https://subversion.apache.org/" target="_blank"><img src="https://cdn.simpleicons.org/subversion" alt=""><span>SVN</span></a>
 <a class="tool" href="https://www.jenkins.io/" target="_blank"><img src="https://cdn.simpleicons.org/jenkins" alt=""><span>Jenkins</span></a>
 <a class="tool" href="https://github.com/features/actions" target="_blank"><img src="https://cdn.simpleicons.org/githubactions" alt=""><span>GitHub Actions</span></a>
-<a class="tool" href="https://azure.microsoft.com/products/devops" target="_blank"><img src="https://cdn.simpleicons.org/azuredevops" alt=""><span>Azure DevOps</span></a>
+<a class="tool" href="https://azure.microsoft.com/products/devops" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg" alt=""><span>Azure DevOps</span></a>
 <a class="tool" href="https://jfrog.com/artifactory/" target="_blank"><img src="https://cdn.simpleicons.org/jfrog" alt=""><span>JFrog</span></a>
-<a class="tool" href="https://azure.microsoft.com/" target="_blank"><img src="https://cdn.simpleicons.org/microsoftazure" alt=""><span>Azure</span></a>
-<a class="tool" href="https://aws.amazon.com/" target="_blank"><img src="https://cdn.simpleicons.org/amazonaws" alt=""><span>AWS</span></a>
+<a class="tool" href="https://azure.microsoft.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg" alt=""><span>Microsoft Azure</span></a>
+<a class="tool" href="https://aws.amazon.com/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt=""><span>AWS</span></a>
 <a class="tool" href="https://kubernetes.io/" target="_blank"><img src="https://cdn.simpleicons.org/kubernetes" alt=""><span>Kubernetes / AKS</span></a>
 <a class="tool" href="https://www.hashicorp.com/products/terraform" target="_blank"><img src="https://cdn.simpleicons.org/terraform" alt=""><span>Terraform</span></a>
 <a class="tool" href="https://www.ansible.com/" target="_blank"><img src="https://cdn.simpleicons.org/ansible" alt=""><span>Ansible</span></a>
 <a class="tool" href="https://grafana.com/" target="_blank"><img src="https://cdn.simpleicons.org/grafana" alt=""><span>Grafana</span></a>
 <a class="tool" href="https://www.python.org/" target="_blank"><img src="https://cdn.simpleicons.org/python" alt=""><span>Python</span></a>
 <a class="tool" href="https://www.atlassian.com/software/jira" target="_blank"><img src="https://cdn.simpleicons.org/jira" alt=""><span>Jira</span></a>
+<a class="tool" href="https://www.atlassian.com/software/confluence" target="_blank"><img src="https://cdn.simpleicons.org/confluence" alt=""><span>Confluence</span></a>
 </div></div></section>
 <footer><div class="label">LET’S CONNECT</div><h2>Build. Automate. Improve.</h2><p>Harikrishna EB · Senior DevOps Engineer · Bengaluru, India</p><div class="actions"><a class="primary" href="mailto:harikrishna.eb8@gmail.com">harikrishna.eb8@gmail.com ↗</a><a href="https://github.com/ebharikrishna">GitHub ↗</a><a href="https://www.linkedin.com/in/harikrishna-e-b-553013314/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></footer>
 </main></body></html>
